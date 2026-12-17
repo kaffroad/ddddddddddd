@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BELBET 3D — Премиум Игры и Бонусы</title>
+<style>
+:root {
+  --bg-deep: #120624;
+  --pink: #ff1e7a;
+  --pink-dark: #b80d53;
+  --purple: #9d4edd;
+  --gold: #ffd000;
+  --gold-dark: #c98a00;
+  --cyan: #00f5d4;
+  --text: #ffffff;
+  --muted: #c2b0e6;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+body {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 30, 122, 0.22), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(157, 78, 221, 0.28), transparent 45%),
+    linear-gradient(180deg, #1d093b 0%, var(--bg-deep) 100%);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 5%;
+  background: rgba(24, 9, 48, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a855f7, #ff1e7a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 20px;
+  box-shadow: 0 6px 16px rgba(255, 30, 122, 0.5), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+}
+.logo-text {
+  font-size: 26px;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffffff 10%, #e0c3fc 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.vip-pill {
+  background: rgba(255, 208, 0, 0.18);
+  border: 1px solid rgba(255, 208, 0, 0.45);
+  color: var(--gold);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.crystals-box {
+  background: rgba(16, 6, 34, 0.85);
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  padding: 8px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cyan);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.balance-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, #2d1459 0%, #1b0a38 100%);
+  padding: 6px 8px 6px 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+.balance-amount {
+  font-weight: 800;
+  color: var(--gold);
+  font-size: 16px;
+}
+.btn-3d-pink {
+  background: linear-gradient(180deg, #ff4791 0%, #ff1e7a 100%);
+  border: none;
+  border-bottom: 3px solid var(--pink-dark);
+  color: white;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(255, 30, 122, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+.btn-3d-pink:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 16px;
+}
+.live-ticker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(20, 8, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 10px 16px;
+  margin-bottom: 22px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 245, 212, 0.15);
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.live-items {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.live-chip {
+  background: linear-gradient(145deg, rgba(58, 25, 112, 0.8), rgba(33, 13, 66, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.live-chip strong { color: var(--gold); }
+.banner-frame {
+  padding: 6px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(255, 30, 122, 0.5), rgba(157, 78, 221, 0.3), rgba(0, 245, 212, 0.4));
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  margin-bottom: 32px;
+}
+.banner-slider {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border-radius: 21px;
+  overflow: hidden;
+  background: #2b1055;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.slide.active { opacity: 1; }
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slider-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  background: rgba(18, 6, 36, 0.65);
+  padding: 6px 12px;
+  border-radius: 20px;
+  z-index: 5;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  border: none;
+}
+.dot.active {
+  background: var(--gold);
+  width: 26px;
+  border-radius: 6px;
+}
+.section-title {
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+.game-console {
+  background: linear-gradient(165deg, rgba(56, 24, 108, 0.9) 0%, rgba(28, 11, 56, 0.95) 100%);
+  border-radius: 28px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 2px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), inset 0 2px 12px rgba(168, 85, 247, 0.35);
+  margin-bottom: 36px;
+}
+.game-hint { color: var(--muted); font-size: 15px; }
+.slots-machine {
+  display: inline-flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 26px 0;
+  padding: 18px;
+  background: linear-gradient(180deg, #110524 0%, #1d093d 100%);
+  border-radius: 24px;
+  border: 2px solid rgba(157, 78, 221, 0.45);
+  box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.85), 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+.slot-reel {
+  width: 106px;
+  height: 118px;
+  background: linear-gradient(180deg, #1a0836 0%, #2d1059 50%, #16062e 100%);
+  border: 2px solid #8b3dff;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  box-shadow: inset 0 10px 16px rgba(0, 0, 0, 0.75), 0 6px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease, border-color 0.3s ease;
+}
+.slot-reel.win-glow {
+  border-color: var(--gold);
+  box-shadow: 0 0 25px rgba(255, 208, 0, 0.7);
+  transform: scale(1.06);
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.bet-select {
+  background: linear-gradient(180deg, #27104d, #160730);
+  color: white;
+  border: 1px solid rgba(168, 85, 247, 0.6);
+  border-bottom: 3px solid #0e041f;
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.btn-play-3d {
+  background: linear-gradient(180deg, #ffe047 0%, #ffb703 100%);
+  border: none;
+  border-bottom: 5px solid var(--gold-dark);
+  color: #1f093d;
+  font-size: 19px;
+  font-weight: 900;
+  padding: 15px 46px;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255, 183, 3, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8);
+}
+.btn-play-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.btn-play-3d:disabled { opacity: 0.55; cursor: not-allowed; }
+.status-msg {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: 800;
+  min-height: 28px;
+  color: var(--gold);
+}
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+.game-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(64, 28, 122, 0.85) 0%, rgba(28, 11, 56, 0.95) 100%);
+  border-radius: 22px;
+  padding: 24px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 4px solid #130529;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease;
+  cursor: pointer;
+}
+.game-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--pink);
+}
+.game-icon-3d {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #3b1775, #1d093d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+}
+.game-name { font-weight: 800; font-size: 18px; margin-bottom: 6px; }
+.game-desc { font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) {
+  .banner-slider { height: 185px; }
+  .slot-reel { width: 82px; height: 94px; font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap">
+    <div class="logo-icon">bb</div>
+    <div class="logo-text">belbet</div>
+    <span class="vip-pill">VIP 3D DEMO</span>
+  </div>
+  <div class="header-right">
+    <div class="crystals-box">💎 <span id="crystals">15</span></div>
+    <div class="balance-box">
+      <span class="balance-amount"><span id="balance">100.00</span> BYN</span>
+      <button class="btn-3d-pink" onclick="addDemoFunds()">+ Пополнить</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="live-ticker">
+    <div class="live-badge">● LIVE</div>
+    <div class="live-items" id="liveItems">
+      <div class="live-chip">🎈 Алекс выиграл <strong>45.00 BYN</strong></div>
+      <div class="live-chip">🏆 Марина выиграла <strong>120.00 BYN</strong></div>
+      <div class="live-chip">💎 Денис выиграл <strong>25.00 BYN</strong></div>
+    </div>
+  </div>
+
+  <div class="banner-frame">
+    <div class="banner-slider">
+      <div class="slide active">
+        <img src="banner1.png" onerror="tryNextExt(this, 'banner1')" alt="Баннер 1">
+      </div>
+      <div class="slide">
+        <img src="banner2.png" onerror="tryNextExt(this, 'banner2')" alt="Баннер 2">
+      </div>
+      <div class="slider-dots">
+        <button class="dot active" onclick="goToSlide(0)"></button>
+        <button class="dot" onclick="goToSlide(1)"></button>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">🔥 Колесо Удачи 3D</h2>
+  <div class="game-console">
+    <p class="game-hint">2 одинаковых = x2 • 3 одинаковых = x5 • Каждый спин = +1 💎</p>
+    <div class="slots-machine">
+      <div class="slot-reel" id="reel1">💎</div>
+      <div class="slot-reel" id="reel2">🎈</div>
+      <div class="slot-reel" id="reel3">🏆</div>
+    </div>
+    <div class="controls">
+      <select id="betAmount" class="bet-select">
+        <option value="2">Ставка: 2 BYN</option>
+        <option value="5">Ставка: 5 BYN</option>
+        <option value="10">Ставка: 10 BYN</option>
+        <option value="25">Ставка: 25 BYN</option>
+      </select>
+      <button class="btn-play-3d" id="spinBtn" onclick="spin()">ИГРАТЬ</button>
+    </div>
+    <div class="status-msg" id="statusMsg">Нажмите «ИГРАТЬ», чтобы испытать удачу!</div>
+  </div>
+
+  <h2 class="section-title">🎮 Популярные игры</h2>
+  <div class="games-grid">
+    <div class="game-card" onclick="quickBonus('Воздушный шар', 10)">
+      <div class="game-icon-3d">🎈</div>
+      <div class="game-name">Воздушный шар</div>
+      <div class="game-desc">Нажмите для бонуса +10 BYN</div>
+    </div>
+    <div class="game-card" onclick="quickBonus('Кубок Чемпионов', 15)">
+      <div class="game-icon-3d">🏆</div>
+      <div class="game-name">Кубок Чемпионов</div>
+      <div class="game-desc">Нажмите для бонуса +15 BYN</div>
+    </div>
+    <div class="game-card" onclick="exchangeCrystals()">
+      <div class="game-icon-3d">🎁</div>
+      <div class="game-name">Обмен кристаллов</div>
+      <div class="game-desc">Обменять 10 💎 на 25.00 BYN</div>
+    </div>
+    <div class="game-card" onclick="quickBonus('Кристаллы Удачи', 5)">
+      <div class="game-icon-3d">💎</div>
+      <div class="game-name">Кристаллы Удачи</div>
+      <div class="game-desc">Нажмите для бонуса +5 BYN</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const exts = ['.jpg', '.jpeg', '.webp', '.png.jpg', '.png.png'];
+function tryNextExt(img, baseName) {
+  const step = parseInt(img.dataset.step || '0', 10);
+  if (step < exts.length) {
+    img.dataset.step = step + 1;
+    img.src = baseName + exts[step];
+  }
+}
+
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+
+function goToSlide(index) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = index;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+setInterval(() => goToSlide((currentSlide + 1) % slides.length), 4000);
+
+let balance = parseFloat(localStorage.getItem('bb_demo_balance')) || 100.00;
+let crystals = parseInt(localStorage.getItem('bb_demo_crystals') || '15', 10);
+const balanceEl = document.getElementById('balance');
+const crystalsEl = document.getElementById('crystals');
+const statusEl = document.getElementById('statusMsg');
+const spinBtn = document.getElementById('spinBtn');
+const symbols = ['🎈', '🏆', '💎', '🎁', '🪙', '⭐'];
+
+function updateState(newBal, newCryst = crystals) {
+  balance = newBal;
+  crystals = newCryst;
+  balanceEl.textContent = balance.toFixed(2);
+  crystalsEl.textContent = crystals;
+  localStorage.setItem('bb_demo_balance', balance);
+  localStorage.setItem('bb_demo_crystals', crystals);
+}
+updateState(balance, crystals);
+
+function addDemoFunds() {
+  updateState(balance + 50);
+  statusEl.textContent = '✨ Баланс пополнен на +50.00 демо-BYN!';
+}
+
+function quickBonus(name, amount) {
+  updateState(balance + amount);
+  statusEl.textContent = `🎁 Бонус из «${name}»: +${amount.toFixed(2)} BYN!`;
+}
+
+function exchangeCrystals() {
+  if (crystals < 10) {
+    statusEl.textContent = 'Нужно минимум 10 💎 для обмена!';
+    return;
+  }
+  updateState(balance + 25, crystals - 10);
+  statusEl.textContent = '💎 Обмен выполнен: -10 💎 → +25.00 BYN!';
+}
+
+function addLiveEntry(win) {
+  const box = document.getElementById('liveItems');
+  const chip = document.createElement('div');
+  chip.className = 'live-chip';
+  chip.innerHTML = `🔥 Вы выиграли <strong>${win.toFixed(2)} BYN</strong>`;
+  box.prepend(chip);
+  if (box.children.length > 5) box.lastElementChild.remove();
+}
+
+function spin() {
+  const bet = parseFloat(document.getElementById('betAmount').value);
+  if (balance < bet) {
+    statusEl.textContent = 'Недостаточно средств! Нажмите «+ Пополнить».';
+    return;
+  }
+  updateState(balance - bet, crystals + 1);
+  spinBtn.disabled = true;
+  statusEl.textContent = 'Крутим барабаны...';
+
+  const reels = [
+    document.getElementById('reel1'),
+    document.getElementById('reel2'),
+    document.getElementById('reel3')
+  ];
+  reels.forEach(r => r.classList.remove('win-glow'));
+
+  let ticks = 0;
+  const interval = setInterval(() => {
+    reels.forEach(r => {
+      r.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    });
+    ticks++;
+    if (ticks >= 16) {
+      clearInterval(interval);
+      finishSpin(reels, bet);
+    }
+  }, 75);
+}
+
+function finishSpin(reels, bet) {
+  const res = reels.map(r => r.textContent);
+  spinBtn.disabled = false;
+
+  if (res[0] === res[1] && res[1] === res[2]) {
+    const win = bet * 5;
+    updateState(balance + win);
+    reels.forEach(r => r.classList.add('win-glow'));
+    statusEl.textContent = `🎉 ДЖЕКПОТ x5! Выигрыш: +${win.toFixed(2)} BYN!`;
+    addLiveEntry(win);
+  } else if (res[0] === res[1] || res[1] === res[2] || res[0] === res[2]) {
+    const win = bet * 2;
+    updateState(balance + win);
+    reels.forEach(r => r.classList.add('win-glow'));
+    statusEl.textContent = `✨ Победа x2! Выигрыш: +${win.toFixed(2)} BYN!`;
+    addLiveEntry(win);
+  } else {
+    statusEl.textContent = 'Попробуйте ещё раз — +1 💎 начислен!';
+  }
+}
+</script>
+</body>
+</html>
